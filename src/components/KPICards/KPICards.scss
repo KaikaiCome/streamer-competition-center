@@ -1,0 +1,72 @@
+@use '../../styles/variables' as *;
+
+.kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  &-icon {
+    font-size: 1.25rem;
+  }
+
+  &-label {
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+  }
+
+  &-value {
+    font-size: 2rem;
+    font-weight: $font-weight-extrabold;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  &-subtext {
+    font-size: 0.75rem;
+    color: $color-text-secondary;
+  }
+}
+
+@media (max-width: 1200px) {
+  .kpi-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .kpi-card {
+    padding: 16px;
+
+    &-value {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-cards {
+    grid-template-columns: 1fr;
+  }
+}

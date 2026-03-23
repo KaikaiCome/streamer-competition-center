@@ -1,0 +1,156 @@
+@use '../styles/variables' as *;
+
+.home {
+  &-header {
+    margin-bottom: 32px;
+    text-align: center;
+
+    &-title {
+      font-size: 2.5rem;
+      font-weight: $font-weight-extrabold;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, $color-neon, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    &-subtitle {
+      font-size: 1.125rem;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.tournament-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.tournament-card {
+  padding: 24px;
+  animation: fadeIn 0.5s ease forwards;
+
+  &-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    &-icon {
+      font-size: 2.5rem;
+    }
+
+    &-info {
+      flex: 1;
+    }
+  }
+
+  &-name {
+    font-size: 1.5rem;
+    font-weight: $font-weight-bold;
+    margin-bottom: 4px;
+  }
+
+  &-description {
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+  }
+}
+
+.players-title {
+  font-size: 1rem;
+  font-weight: $font-weight-medium;
+  margin-bottom: 12px;
+  color: $color-text-primary;
+}
+
+.players-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  text-decoration: none;
+  transition: all $transition-medium;
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: rgba(0, 224, 255, 0.4);
+  }
+
+  &-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 224, 255, 0.3);
+  }
+
+  &-info {
+    flex: 1;
+  }
+
+  &-name {
+    display: block;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin-bottom: 2px;
+  }
+
+  &-stats {
+    font-size: 0.75rem;
+    color: $color-text-secondary;
+  }
+}
+
+.tournament-card-stats {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-item {
+  text-align: center;
+
+  &-label {
+    display: block;
+    font-size: 0.75rem;
+    color: $color-text-secondary;
+    margin-bottom: 4px;
+  }
+
+  &-value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: $font-weight-bold;
+    color: $color-neon;
+  }
+}
+
+@media (max-width: 768px) {
+  .home {
+    &-header {
+      &-title {
+        font-size: 2rem;
+      }
+    }
+  }
+
+  .tournament-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tournament-card {
+    padding: 20px;
+  }
+}

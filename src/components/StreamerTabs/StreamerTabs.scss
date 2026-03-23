@@ -1,0 +1,85 @@
+@use '../../styles/variables' as *;
+
+.streamer-tabs {
+  margin-bottom: 24px;
+  padding: 4px;
+  background: $color-card-bg;
+  backdrop-filter: blur(12px);
+  border: 1px solid $color-card-border;
+  border-radius: $border-radius-lg;
+  overflow-x: auto;
+
+  &-container {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    min-width: max-content;
+  }
+}
+
+.streamer-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: $border-radius-md;
+  cursor: pointer;
+  transition: all $transition-medium;
+  color: $color-text-secondary;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: $font-weight-medium;
+
+  &:hover {
+    background: rgba(0, 224, 255, 0.1);
+    color: $color-text-primary;
+    border-color: rgba(0, 224, 255, 0.3);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(0, 184, 212, 0.1));
+    border-color: $color-neon;
+    color: $color-text-primary;
+    box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+  }
+
+  &-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: border-color $transition-fast;
+  }
+
+  &.active &-avatar {
+    border-color: $color-neon;
+  }
+
+  &-name {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .streamer-tabs {
+    margin: 0 -24px 24px;
+    padding: 4px 0;
+    border-radius: 0;
+
+    &-container {
+      padding: 8px 16px;
+    }
+  }
+
+  .streamer-tab {
+    padding: 8px 16px;
+
+    &-avatar {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}

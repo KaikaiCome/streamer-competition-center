@@ -1,0 +1,80 @@
+@use '../../styles/variables' as *;
+
+.navigation {
+  margin-bottom: 24px;
+  padding: 0;
+  background: rgba(10, 15, 30, 0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 224, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &-container {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    min-width: max-content;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all $transition-medium;
+  color: $color-text-secondary;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(0, 224, 255, 0.05);
+    color: $color-neon;
+    border-bottom-color: rgba(0, 224, 255, 0.5);
+  }
+
+  &.active {
+    background: rgba(0, 224, 255, 0.15);
+    border-bottom-color: $color-neon;
+    color: $color-neon;
+  }
+
+  .nav-icon {
+    font-size: 1.25rem;
+  }
+
+  .nav-text {
+    white-space: nowrap;
+    color: $color-neon;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation {
+    margin: 0 -24px 24px;
+    border-radius: 0;
+
+    &-container {
+      padding: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  .nav-item {
+    padding: 14px 20px;
+    font-size: 0.875rem;
+  }
+}

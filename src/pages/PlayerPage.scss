@@ -1,0 +1,102 @@
+@use '../styles/variables' as *;
+
+.player-page {
+  &-header {
+    margin-bottom: 24px;
+    padding: 24px;
+    background: $color-card-bg;
+    backdrop-filter: blur(12px);
+    border: 1px solid $color-card-border;
+    border-radius: $border-radius-lg;
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .player-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(0, 224, 255, 0.3);
+    }
+
+    .player-details {
+      flex: 1;
+    }
+
+    .player-name {
+      font-size: 2rem;
+      font-weight: $font-weight-bold;
+      margin-bottom: 8px;
+      color: $color-neon;
+    }
+
+    .player-tournament {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &-content {
+    animation: fadeIn 0.4s ease;
+  }
+}
+
+.tournament-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-neon;
+  }
+
+  .tournament-icon {
+    font-size: 1rem;
+  }
+}
+
+.not-found {
+  text-align: center;
+  padding: 60px 20px;
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: $color-text-secondary;
+  }
+
+  a {
+    color: $color-neon;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .player-page {
+    &-header {
+      padding: 20px;
+      margin-bottom: 20px;
+
+      .player-avatar {
+        width: 60px;
+        height: 60px;
+      }
+
+      .player-name {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
