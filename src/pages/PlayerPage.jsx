@@ -1,14 +1,36 @@
 import { useParams, Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import KPICards from '../components/KPICards/KPICards';
 import Charts from '../components/Charts/Charts';
 import MatchRecords from '../components/MatchRecords/MatchRecords';
+import { streamerApi } from '../api/api';
 import './PlayerPage.scss';
 
 const PlayerPage = ({ tournaments }) => {
   const { tournamentId, playerId } = useParams();
+  const [playerData, setPlayerData] = useState(null);
+  const [loading, setLoading] = useState(true);
   
   const tournament = tournaments.find(t => t.id === parseInt(tournamentId));
-  const playerData = tournament?.streamers.find(s => s.id === parseInt(playerId));
+  
+  useEffect(() => {
+    const fetchPlayerData = async () => {
+      try {
+        const response = await streamerApi.getById(playerId);
+        setPlayerData(response.data);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error fetching player data:', error);
+        setLoading(false);
+      }
+    };
+
+    fetchPlayerData();
+  }, [playerId]);
+  
+  if (loading) {
+    return <div className="app-container">Loading...</div>;
+  }
   
   if (!tournament || !playerData) {
     return (
