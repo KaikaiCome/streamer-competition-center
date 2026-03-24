@@ -6,7 +6,7 @@ const Hero = () => {
       <div className="hero-content">
         <div className="hero-left">
           <h1 className="hero-title">
-            <span className="hero-title-main neon-text">VibeStats</span>
+            <span className="hero-title-main neon-text">电竞赛事</span>
             <span className="hero-title-tag">官方赛事 + 赏金赛数据</span>
           </h1>
           <p className="hero-subtitle">
